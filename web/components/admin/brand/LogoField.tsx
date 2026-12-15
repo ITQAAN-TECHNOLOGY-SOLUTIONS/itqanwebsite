@@ -7,9 +7,20 @@ import { Check, ImagePlus, LoaderCircle, X } from "lucide-react";
 import { MEDIA_RULES, type BrandLogoImage } from "@itqaan/shared";
 
 import { uploadMediaAction } from "@/app/admin/(dashboard)/media/actions";
+import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const ACCEPT = "image/png,image/webp";
+
+/** Wording for each kind of slot. */
+const TEXT = {
+  logo: { drawn: "Drawn ITQAAN logo", choose: "Choose logo", reset: "Use drawn logo", upload: "Upload a new logo", empty: "No logos uploaded yet.", tip: "A transparent background works best.", alt: "logo" },
+  favicon: { drawn: "Drawn “I” mark", choose: "Choose icon", reset: "Use drawn mark", upload: "Upload a new icon", empty: "No square logos uploaded yet.", tip: "Use a square image, at least 48×48 (512×512 is ideal).", alt: "icon" },
+} as const;
+
+/** Favicons must be (nearly) square and at least 48 px, as the API requires. */
+export const isFaviconShape = ({ width, height }: { width: number; height: number }) =>
+  Math.min(width, height) >= 48 && Math.max(width, height) <= Math.min(width, height) * 1.1;
 
 /**
  * One logo slot: shows the chosen logo on a matching background, and lets the
@@ -24,6 +35,7 @@ export default function LogoField({
   library,
   onUploaded,
   tone,
+  kind = "logo",
 }: {
   label: string;
   hint: string;
@@ -32,7 +44,10 @@ export default function LogoField({
   library: BrandLogoImage[];
   onUploaded: (logo: BrandLogoImage) => void;
   tone: "light" | "dark";
+  /** "favicon": square icon wording and checks. */
+  kind?: "logo" | "favicon";
 }) {
+  const text = TEXT[kind];
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -42,18 +57,19 @@ export default function LogoField({
     if (!file) return;
     setError(null);
     if (!ACCEPT.split(",").includes(file.type) || file.size > MEDIA_RULES.LOGO.maxBytes) {
-      setError(`Use ${MEDIA_RULES.LOGO.label}. A transparent background works best.`);
+      setError(`Use ${MEDIA_RULES.LOGO.label}. ${text.tip}`);
       return;
     }
     startUpload(async () => {
       const form = new FormData();
       form.set("file", file);
       form.set("purpose", "LOGO");
-      form.set("altText", "ITQAAN Technology Solutions logo");
+      form.set("altText", `${BRAND.fullName} ${text.alt}`);
       const result = await uploadMediaAction(form);
       if (!result.ok) return setError(result.error);
       const logo = { id: result.data.id, url: result.data.url, width: result.data.width, height: result.data.height, altText: result.data.altText };
       onUploaded(logo);
+      if (kind === "favicon" && !isFaviconShape(logo)) return setError(`Uploaded, but it is ${logo.width}×${logo.height}. ${text.tip}`);
       onChange(logo);
       dialogRef.current?.close();
     });
@@ -70,7 +86,7 @@ export default function LogoField({
         {value ? (
           <Image src={value.url} alt="" width={value.width} height={value.height} unoptimized className="max-h-full w-auto max-w-full object-contain" />
         ) : (
-          <span className={cn("text-sm", tone === "dark" ? "text-white/70" : "text-ink/60")}>Drawn ITQAAN logo</span>
+          <span className={cn("text-sm", tone === "dark" ? "text-white/70" : "text-ink/60")}>{text.drawn}</span>
         )}
       </div>
 
@@ -80,11 +96,11 @@ export default function LogoField({
           onClick={() => dialogRef.current?.showModal()}
           className="h-9 rounded-xl px-3 text-sm font-medium ring-1 ring-border transition hover:bg-muted"
         >
-          {value ? "Change" : "Choose logo"}
+          {value ? "Change" : text.choose}
         </button>
         {value && (
           <button type="button" onClick={() => onChange(null)} className="h-9 rounded-xl px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted">
-            Use drawn logo
+            {text.reset}
           </button>
         )}
       </div>
@@ -119,7 +135,7 @@ export default function LogoField({
             className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border px-4 py-5 text-sm font-medium transition hover:border-primary hover:bg-primary/5 disabled:opacity-60"
           >
             {uploading ? <LoaderCircle aria-hidden className="size-5 animate-spin" /> : <ImagePlus aria-hidden className="size-5 text-primary" />}
-            {uploading ? "Uploading…" : "Upload a new logo"}
+            {uploading ? "Uploading…" : text.upload}
             <span className="text-xs font-normal text-muted-foreground">({MEDIA_RULES.LOGO.label})</span>
           </button>
           <input ref={fileRef} type="file" accept={ACCEPT} className="sr-only" tabIndex={-1} aria-hidden onChange={(e) => (upload(e.target.files?.[0]), (e.target.value = ""))} />
@@ -130,8 +146,9 @@ export default function LogoField({
           )}
 
           <p className="mt-5 text-sm font-semibold">From the media library</p>
+          {kind === "favicon" && <p className="mt-2 text-xs text-muted-foreground">{text.tip}</p>}
           {library.length === 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">No logos uploaded yet.</p>
+            <p className="mt-2 text-sm text-muted-foreground">{text.empty}</p>
           ) : (
             <ul className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {library.map((l) => {

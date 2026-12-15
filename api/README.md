@@ -183,7 +183,7 @@ A module (sub-product, decision D4) is part of a product, such as "Fees & paymen
 - Publishing needs a cover image and an article. Reading time is computed at about 220 words a minute.
 - Only one post is **featured** (shown large at the top of `/blog`); featuring another one replaces it. The database enforces this too.
 - Category colours are a brand token or `#RRGGBB` (decision D6). Images used as covers or inside articles can't be deleted from the media library.
-- **Sample posts:** `npm run blog:import-samples -w @itqaan/api` imports the five sample posts (with their categories and cover photos from `api/samples/blog-covers/`) into an empty blog. It does nothing if posts already exist. Replace them with real articles before launch.
+- **Sample posts:** `npm run blog:import-samples -w @itqaan/api` imports the three starter posts from the company profile (with their categories and cover photos from `api/samples/blog-covers/`) into an empty blog. It does nothing if posts already exist. Replace them with real articles before launch.
 
 ## Conventions
 

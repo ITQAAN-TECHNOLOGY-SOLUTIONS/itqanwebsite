@@ -4,22 +4,25 @@ import type { AdminOverviewStats } from "@itqaan/shared";
 
 import { cn } from "@/lib/utils";
 
-type Segment = { label: string; value: number; dot: "success" | "primary" | "muted" };
+/**
+ * Colours come from Brand identity (theme-aware tokens, so they also work in
+ * dark mode): Primary for live content, Secondary for drafts, grey for archived.
+ */
+type Segment = { label: string; value: number; dot: "primary" | "secondary" | "muted" };
+
+const STOP: Record<Segment["dot"], string> = {
+  primary: "var(--primary)",
+  secondary: "var(--secondary)",
+  muted: "color-mix(in oklab, var(--muted-foreground) 55%, transparent)",
+};
 
 function DonutChart({ segments, total }: { segments: Segment[]; total: number }) {
   const sum = segments.reduce((n, s) => n + s.value, 0) || 1;
-  let cursor = 0;
-  const stops: Record<Segment["dot"], string> = {
-    success: "var(--success)",
-    primary: "var(--primary)",
-    muted: "color-mix(in oklab, var(--muted-foreground) 55%, transparent)",
-  };
+  // Each segment starts where the previous ones end (running total, no mutation during render).
   const gradient = segments
-    .map((s) => {
-      const start = (cursor / sum) * 100;
-      cursor += s.value;
-      const end = (cursor / sum) * 100;
-      return `${stops[s.dot]} ${start}% ${end}%`;
+    .map((s, i) => {
+      const before = segments.slice(0, i).reduce((n, x) => n + x.value, 0);
+      return `${STOP[s.dot]} ${(before / sum) * 100}% ${((before + s.value) / sum) * 100}%`;
     })
     .join(", ");
 
@@ -68,16 +71,16 @@ function BarCard({ title, rows, max }: { title: string; rows: { label: string; v
 }
 
 const DOT: Record<Segment["dot"], string> = {
-  success: "bg-success",
   primary: "bg-primary",
+  secondary: "bg-secondary",
   muted: "bg-muted-foreground/50",
 };
 
 /** Overview charts driven by /api/admin/overview/stats. */
 export default function OverviewCharts({ stats }: { stats: AdminOverviewStats }) {
   const productSegments: Segment[] = [
-    { label: "Published", value: stats.products.published, dot: "success" },
-    { label: "Draft", value: stats.products.draft, dot: "primary" },
+    { label: "Published", value: stats.products.published, dot: "primary" },
+    { label: "Draft", value: stats.products.draft, dot: "secondary" },
     { label: "Archived", value: stats.products.archived, dot: "muted" },
   ];
   const moduleMax = Math.max(stats.modules.total, 1);
@@ -106,8 +109,8 @@ export default function OverviewCharts({ stats }: { stats: AdminOverviewStats })
         title="Product modules"
         max={moduleMax}
         rows={[
-          { label: "Published", value: stats.modules.published, tone: "bg-success" },
-          { label: "Draft", value: stats.modules.draft, tone: "bg-primary/90" },
+          { label: "Published", value: stats.modules.published, tone: "bg-primary" },
+          { label: "Draft", value: stats.modules.draft, tone: "bg-secondary" },
         ]}
       />
 
@@ -119,7 +122,7 @@ export default function OverviewCharts({ stats }: { stats: AdminOverviewStats })
         </div>
         <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Categories</p>
-          <p className="mt-2 text-3xl font-bold tabular-nums text-accent">{stats.categories.total}</p>
+          <p className="mt-2 text-3xl font-bold tabular-nums text-secondary-ink">{stats.categories.total}</p>
           <p className="mt-1 text-sm text-muted-foreground">Product groups</p>
         </div>
       </div>
@@ -129,9 +132,9 @@ export default function OverviewCharts({ stats }: { stats: AdminOverviewStats })
           title="Publishing pipeline"
           max={productMax}
           rows={[
-            { label: "Products live", value: stats.products.published, tone: "bg-success" },
-            { label: "Products in draft", value: stats.products.draft, tone: "bg-primary" },
-            { label: "Modules live", value: stats.modules.published, tone: "bg-accent" },
+            { label: "Products live", value: stats.products.published, tone: "bg-primary" },
+            { label: "Products in draft", value: stats.products.draft, tone: "bg-secondary" },
+            { label: "Modules live", value: stats.modules.published, tone: "bg-primary/55" },
           ]}
         />
       </div>

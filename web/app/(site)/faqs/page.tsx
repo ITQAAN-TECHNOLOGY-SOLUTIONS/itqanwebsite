@@ -6,9 +6,9 @@ import HelpContact from "@/components/help/HelpContact";
 import { FAQ_COUNT, FAQ_GROUPS } from "@/lib/faqs";
 
 export const metadata: Metadata = {
-  title: "FAQs | Itqaan",
+  title: "FAQs | ITQAN",
   description:
-    "Answers to common questions about ITQAAN's services, projects, pricing, support and security.",
+    "Quick answers about ITQAN Technology Solution (ITS): what we do, how projects start, pricing, security and support.",
 };
 
 export default function FaqsPage() {

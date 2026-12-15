@@ -8,7 +8,8 @@ import { FAQ_GROUPS } from "@/lib/faqs";
 const LIME_INK = "text-secondary-ink";
 
 /** First question from each FAQ topic, so the homepage covers every area. */
-const HOME_FAQS = FAQ_GROUPS.map((group) => group.faqs[0]).filter(Boolean).slice(0, 5);
+/** 4 short questions: the first of each FAQ group. */
+const HOME_FAQS = FAQ_GROUPS.map((group) => group.faqs[0]).filter(Boolean).slice(0, 4);
 
 /**
  * Homepage FAQs: intro and contact prompt on the left (sticky on desktop),
@@ -33,7 +34,7 @@ export default function HomeFaqs() {
               Questions? <span className={LIME_INK}>We&apos;ve got answers</span>
             </h2>
             <p data-reveal className="mt-5 max-w-md text-base leading-7 text-foreground/70 sm:text-lg sm:leading-8">
-              The things people ask us most about working with ITQAAN. Can&apos;t
+              The things people ask us most about working with ITS. Can&apos;t
               find what you&apos;re looking for? We&apos;re happy to help.
             </p>
 

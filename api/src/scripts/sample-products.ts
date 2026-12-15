@@ -1,10 +1,10 @@
 import type { ProductInput } from "@itqaan/shared";
 
 /**
- * The three SAMPLE products that were hard-coded in web/lib/products.ts until
- * Phase 6. They show the design and are marked as samples (a "Sample" badge
- * appears on the website). Replace them with ITQAAN's real products before
- * launch (see Phase 9).
+ * The three products from the ITS Company Profile 2026 (docs/ITS - Website
+ * Pages and Content), all "Coming soon". They are marked as samples (a
+ * "Sample" badge appears on the website) until the real product details,
+ * screenshots and launch dates are confirmed (see docs/DEPLOYMENT.md).
  */
 
 export const SAMPLE_CATEGORIES = [
@@ -33,10 +33,10 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
     accent: "primary",
     isSample: true,
     status: "PUBLISHED",
-    statusLabel: "New",
+    statusLabel: "Coming soon",
     sortOrder: 0,
-    taglineLead: "Run your whole school from one place.",
-    taglineRest: "Students, fees, attendance and results, always up to date.",
+    taglineLead: "Run your school from one place.",
+    taglineRest: "Students, attendance, exams, fees and reports.",
     description:
       "A complete system for schools and colleges that brings admissions, attendance, fees, exams and parent communication together, so staff spend less time on paperwork and more time on students.",
     sectors: ["Primary & secondary schools", "Colleges", "Training centres"],
@@ -65,7 +65,7 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
       { question: "Can we import our existing student records?", answer: "Yes. During setup we move your existing records into the system so you start with complete data." },
       { question: "Does it work on phones?", answer: "Yes. The system works in a web browser on computers, tablets and phones." },
     ],
-    relatedServiceSlug: "business-systems",
+    relatedServiceSlug: "enterprise-systems",
   },
   {
     slug: "clinic-management",
@@ -75,10 +75,10 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
     accent: "#5F8A17",
     isSample: true,
     status: "PUBLISHED",
-    statusLabel: "New",
+    statusLabel: "Coming soon",
     sortOrder: 1,
-    taglineLead: "Spend less time on admin, more on patients.",
-    taglineRest: "Appointments, records and billing in one secure system.",
+    taglineLead: "Less paperwork, better patient care.",
+    taglineRest: "Patients, appointments, billing and pharmacy.",
     description:
       "A secure system for clinics and hospitals that manages patient records, appointments, prescriptions and billing, helping your team work faster and keep information safe.",
     sectors: ["Clinics", "Hospitals", "Pharmacies", "Laboratories"],
@@ -99,7 +99,7 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
       { title: "Patient records", text: "Keep medical history, visits and test results together in one secure profile.", icon: "ClipboardList", snippet: "list" },
       { title: "Appointment scheduling", text: "Book, reschedule and track appointments for every doctor and department.", icon: "CalendarCheck", snippet: "calendar" },
       { title: "Billing & insurance", text: "Create invoices for consultations, tests and medicines in a few clicks.", icon: "Receipt", snippet: "receipt" },
-      { title: "Reports & insights", text: "Track patient numbers, revenue and busy times to plan staff and resources.", icon: "ChartLine", snippet: "chart" },
+      { title: "Pharmacy", text: "Track medicines, stock levels and prescriptions, and know what to reorder.", icon: "Pill", snippet: "stock" },
     ],
     steps: ONBOARDING,
     faqs: [
@@ -107,7 +107,7 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
       { question: "Can it handle several departments?", answer: "Yes. Departments, doctors and services can be set up to match how your facility works." },
       { question: "Can we start with only some features?", answer: "Yes. Many clients start with records and appointments and add billing or pharmacy later." },
     ],
-    relatedServiceSlug: "custom-software",
+    relatedServiceSlug: "custom-software-solutions",
   },
   {
     slug: "inventory-pos",
@@ -119,8 +119,8 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
     status: "PUBLISHED",
     statusLabel: "Coming soon",
     sortOrder: 2,
-    taglineLead: "Know your stock and sales in real time.",
-    taglineRest: "Sell faster, avoid stock-outs and see what's working.",
+    taglineLead: "Know your stock. Sell faster.",
+    taglineRest: "Sales, receipts, stock, suppliers and reports.",
     description:
       "A point-of-sale and inventory system for shops, supermarkets and wholesalers. Ring up sales quickly, track stock across branches and get clear reports on what's selling.",
     sectors: ["Shops & supermarkets", "Wholesalers", "Restaurants", "Pharmacies"],
@@ -140,7 +140,7 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
     features: [
       { title: "Point of sale", text: "Ring up sales, print receipts and accept different payment methods.", icon: "Receipt", snippet: "receipt" },
       { title: "Inventory & stock alerts", text: "Track stock levels in real time and get alerts before items run out.", icon: "Boxes", snippet: "stock" },
-      { title: "Customers & loyalty", text: "Keep customer details and purchase history to serve regulars better.", icon: "Users", snippet: "people" },
+      { title: "Suppliers & purchasing", text: "Keep supplier details, place orders and record deliveries in one place.", icon: "Truck", snippet: "list" },
       { title: "Sales reports", text: "See best sellers, profit and busy hours to make better decisions.", icon: "ChartLine", snippet: "chart" },
     ],
     steps: ONBOARDING,
@@ -149,6 +149,6 @@ export const SAMPLE_PRODUCTS: SampleProduct[] = [
       { question: "Can we manage more than one branch?", answer: "Yes. Stock and sales can be tracked for each branch and viewed together." },
       { question: "When will it be available?", answer: "It's coming soon. Contact us to register your interest and we'll keep you updated." },
     ],
-    relatedServiceSlug: "custom-software",
+    relatedServiceSlug: "custom-software-solutions",
   },
 ];

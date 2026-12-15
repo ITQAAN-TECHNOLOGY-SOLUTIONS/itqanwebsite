@@ -12,6 +12,7 @@ import {
 import { MobileProductsMenu, ProductsMenu } from "@/components/ProductsMenu";
 import BrandLogo from "@/components/brand/BrandLogo";
 import ThemeToggle, { ThemeToggleButton } from "@/components/theme/ThemeToggle";
+import { CONSULTATION_CTA } from "@/lib/brand";
 
 /** Scroll distance (px) before the bar is allowed to contract. */
 const CONTRACT_AFTER = 120;
@@ -264,7 +265,7 @@ function useContractingNav(
 }
 
 const resourceLinks = [
-  { label: "Blogs", href: "/blog" },
+  { label: "Blog", href: "/blog" },
   { label: "Help Center", href: "/help-center" },
   { label: "FAQs", href: "/faqs" },
   { label: "About", href: "/about" },
@@ -461,10 +462,10 @@ export default function Header() {
         <div className="hidden items-center gap-2.5 md:flex">
           <ThemeToggleButton />
         <Link
-          href="/contact"
+          href={CONSULTATION_CTA.href}
           className="group/roll hidden rounded-full bg-secondary px-5 py-3 text-[0.95rem] font-semibold text-white shadow-sm transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:inline-flex lg:px-7 lg:text-base"
         >
-          <RollingLabel text="Contact Us" />
+          <RollingLabel text={CONSULTATION_CTA.label} />
         </Link>
         </div>
 
@@ -580,11 +581,11 @@ export default function Header() {
                 <ThemeToggle />
               </div>
               <Link
-                href="/contact"
+                href={CONSULTATION_CTA.href}
                 onClick={closeMenus}
                 className="mt-2 inline-flex justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
               >
-                Contact Us
+                {CONSULTATION_CTA.label}
               </Link>
             </div>
           </div>

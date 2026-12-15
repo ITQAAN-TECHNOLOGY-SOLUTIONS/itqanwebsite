@@ -22,8 +22,8 @@ export async function generateMetadata({
 }: PageProps<"/help-center/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
-  if (!article) return { title: "Article not found | Itqaan" };
-  return { title: `${article.title} | Help Center | Itqaan`, description: article.summary };
+  if (!article) return { title: "Article not found | ITQAN" };
+  return { title: `${article.title} | Help Center | ITQAN`, description: article.summary };
 }
 
 /** `params` read inside <Suspense> so moving between articles stays instant. */

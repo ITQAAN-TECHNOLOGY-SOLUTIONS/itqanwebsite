@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, PanelLeft, PanelLeftClose, X } from "lucide-react";
@@ -18,13 +18,42 @@ import { cn } from "@/lib/utils";
 const toServer = (p: ThemePreference) => p.toUpperCase() as AuthUser["themePreference"];
 const SYNC_KEY = "itqaan-theme-synced";
 const SIDEBAR_KEY = "itqaan-admin-sidebar-collapsed";
+const SIDEBAR_EVENT = "itqaan-admin-sidebar";
+
+/** The collapsed-sidebar choice, kept in this browser (read safely; storage may be blocked). */
+const sidebarStore = {
+  subscribe(onChange: () => void) {
+    window.addEventListener("storage", onChange);
+    window.addEventListener(SIDEBAR_EVENT, onChange);
+    return () => {
+      window.removeEventListener("storage", onChange);
+      window.removeEventListener(SIDEBAR_EVENT, onChange);
+    };
+  },
+  get() {
+    try {
+      return localStorage.getItem(SIDEBAR_KEY) === "1";
+    } catch {
+      return false;
+    }
+  },
+  set(collapsed: boolean) {
+    try {
+      localStorage.setItem(SIDEBAR_KEY, collapsed ? "1" : "0");
+    } catch {
+      /* storage blocked: the choice just isn't remembered */
+    }
+    window.dispatchEvent(new Event(SIDEBAR_EVENT));
+  },
+};
 
 /**
  * Dashboard chrome: collapsible sidebar, top bar, mobile slide-in menu.
  */
 export default function AdminShell({ user, children }: { user: AuthUser; children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // Expanded on the server and first paint; the saved choice applies straight after.
+  const sidebarCollapsed = useSyncExternalStore(sidebarStore.subscribe, sidebarStore.get, () => false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -37,25 +66,7 @@ export default function AdminShell({ user, children }: { user: AuthUser; childre
     setThemePreference(user.themePreference.toLowerCase() as ThemePreference);
   }, [user.id, user.themePreference]);
 
-  useEffect(() => {
-    try {
-      setSidebarCollapsed(localStorage.getItem(SIDEBAR_KEY) === "1");
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const toggleSidebar = () => {
-    setSidebarCollapsed((value) => {
-      const next = !value;
-      try {
-        localStorage.setItem(SIDEBAR_KEY, next ? "1" : "0");
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-  };
+  const toggleSidebar = () => sidebarStore.set(!sidebarCollapsed);
 
   const collapsed = sidebarCollapsed;
 
@@ -68,7 +79,7 @@ export default function AdminShell({ user, children }: { user: AuthUser; childre
         href="/admin"
         onClick={() => setMenuOpen(false)}
         className={cn("rounded-lg focus-visible:outline-2 focus-visible:outline-ring", collapsed ? "flex justify-center px-0" : "px-2")}
-        title={collapsed ? "Itqaan Admin" : undefined}
+        title={collapsed ? "ITQAN Admin" : undefined}
       >
         {collapsed ? <BrandMark size="md" /> : <BrandLogo />}
         {!collapsed && (
@@ -82,7 +93,7 @@ export default function AdminShell({ user, children }: { user: AuthUser; childre
           )}
           {collapsed && <div className="mx-1 h-px bg-border" aria-hidden />}
           <ul className={cn("space-y-0.5", collapsed ? "mt-1" : "mt-2")}>
-            {group.items.map(({ label, href, icon: Icon, phase }) => {
+            {group.items.map(({ label, href, icon: Icon }) => {
               const active = pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
               const base = cn(
                 "flex items-center rounded-xl text-sm font-medium transition",
@@ -90,36 +101,20 @@ export default function AdminShell({ user, children }: { user: AuthUser; childre
               );
               return (
                 <li key={href}>
-                  {phase ? (
-                    <span
-                      aria-disabled
-                      title={collapsed ? `${label} (Soon)` : undefined}
-                      className={cn(base, "cursor-default text-foreground/45")}
-                    >
-                      <Icon aria-hidden className="size-4 shrink-0" />
-                      {!collapsed && (
-                        <>
-                          <span className="flex-1">{label}</span>
-                          <span className="rounded-full bg-muted px-2 py-0.5 text-[0.65rem] font-semibold text-muted-foreground">Soon</span>
-                        </>
-                      )}
-                    </span>
-                  ) : (
-                    <Link
-                      href={href}
-                      onClick={() => setMenuOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      title={collapsed ? label : undefined}
-                      className={cn(
-                        base,
-                        "focus-visible:outline-2 focus-visible:outline-ring",
-                        active ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground/80 hover:bg-muted hover:text-foreground"
-                      )}
-                    >
-                      <Icon aria-hidden className="size-4 shrink-0" />
-                      {!collapsed && label}
-                    </Link>
-                  )}
+                  <Link
+                    href={href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    title={collapsed ? label : undefined}
+                    className={cn(
+                      base,
+                      "focus-visible:outline-2 focus-visible:outline-ring",
+                      active ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground/80 hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    <Icon aria-hidden className="size-4 shrink-0" />
+                    {!collapsed && label}
+                  </Link>
                 </li>
               );
             })}

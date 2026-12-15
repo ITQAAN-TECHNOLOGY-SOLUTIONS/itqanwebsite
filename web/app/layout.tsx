@@ -4,7 +4,7 @@ import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { BrandProvider } from "@/components/brand/BrandProvider";
 import ThemeScript from "@/components/theme/ThemeScript";
-import { brandCss, getBrandSettings } from "@/lib/brand-settings";
+import { brandCss, brandIcons, getBrandSettings } from "@/lib/brand-settings";
 import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -19,13 +19,17 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  // Makes relative links in search-engine and social previews absolute.
-  metadataBase: new URL(siteUrl()),
-  title: "Itqaan | Technology Solutions",
-  description:
-    "ITQAAN Technology Solutions designs, develops and supports software, websites, ICT and cloud services for organizations in Somalia and the region.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    // Makes relative links in search-engine and social previews absolute.
+    metadataBase: new URL(siteUrl()),
+    title: "ITQAN Technology Solution (ITS) | Building Digital Solutions. Securing the Future.",
+    description:
+      "ITQAN Technology Solution (ITS) is a technology and cybersecurity company in Mogadishu, Somalia. We build software, protect your systems and help your organization grow with technology.",
+    // Browser-tab icon from Brand identity (cached; refreshed when it is saved).
+    icons: brandIcons(await getBrandSettings()),
+  };
+}
 
 /**
  * Root layout shared by the public website (app/(site)) and the admin

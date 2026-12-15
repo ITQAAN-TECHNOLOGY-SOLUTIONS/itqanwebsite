@@ -19,14 +19,12 @@ export type AdminNavItem = {
   icon: LucideIcon;
   /** Roles that can see the item (default: everyone signed in). */
   roles?: Role[];
-  /** Planned items show as "Soon" until their phase is built. */
-  phase?: number;
   description: string;
 };
 
 export type AdminNavGroup = { label: string; items: AdminNavItem[] };
 
-/** Dashboard navigation. Items get real links as their phase is delivered. */
+/** Dashboard navigation (sidebar and the overview's section cards). */
 export const ADMIN_NAV: AdminNavGroup[] = [
   {
     label: "General",

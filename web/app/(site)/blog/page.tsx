@@ -7,9 +7,9 @@ import RevealOnScroll from "@/components/services/RevealOnScroll";
 import { getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog | Itqaan",
+  title: "Blog | ITQAN",
   description:
-    "Practical guides and insights on software, cloud, security and digital transformation from the ITQAAN team.",
+    "Short, useful articles about technology and security from ITQAN Technology Solution (ITS).",
 };
 
 export default async function BlogPage() {
@@ -28,11 +28,10 @@ export default async function BlogPage() {
               Blog
             </span>
             <h1 className="mt-6 text-balance text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-7xl">
-              Ideas to help your organization grow
+              Short, useful articles
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-foreground/70 sm:text-xl sm:leading-8">
-              Practical guides and insights on software, cloud, security and
-              digital transformation from the ITQAAN team.
+              About technology and security, from the ITS team.
             </p>
           </div>
 

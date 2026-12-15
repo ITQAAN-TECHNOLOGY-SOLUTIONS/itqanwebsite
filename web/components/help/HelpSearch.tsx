@@ -45,7 +45,7 @@ export default function HelpSearch({ index }: { index: SearchEntry[] }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search for articles, e.g. email setup"
+          placeholder="Search help articles…"
           autoComplete="off"
           aria-controls={listId}
           className="w-full bg-transparent text-base text-foreground outline-none placeholder:text-foreground/40 sm:text-lg"

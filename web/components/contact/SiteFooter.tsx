@@ -2,12 +2,21 @@ import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 
 import BrandLogo from "@/components/brand/BrandLogo";
+import { BRAND } from "@/lib/brand";
+import { COMPANY } from "@/lib/company";
 import { getProducts } from "@/lib/products";
+import { SERVICE_CATEGORIES } from "@/lib/services";
+
+const serviceLinks = [
+  ...SERVICE_CATEGORIES.map((c) => ({ label: c.title, href: `/services#${c.slug}` })),
+  { label: "All Services", href: "/services" },
+];
 
 const resourceLinks = [
-  { label: "About", href: "/about" },
-  { label: "FAQs", href: "/faqs" },
   { label: "Blog", href: "/blog" },
+  { label: "Help Center", href: "/help-center" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "About", href: "/about" },
 ];
 
 /** Product links come from the published products, so new products appear here automatically. */
@@ -18,7 +27,7 @@ export default async function SiteFooter() {
   ];
   return (
     <footer className="bg-background">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.7fr_1fr] lg:gap-12 lg:px-10 lg:py-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr_1fr] lg:gap-10 lg:px-10 lg:py-16">
         <div className="max-w-sm">
           <Link
             href="/"
@@ -27,12 +36,11 @@ export default async function SiteFooter() {
             <BrandLogo />
           </Link>
           <p className="mt-5 text-sm leading-7 text-foreground/70">
-            We believe that the prospect presented by technology has never been
-            more auspicious. We help businesses grow through practical digital
-            solutions.
+            {COMPANY.whoWeAre} {BRAND.tagline}
           </p>
         </div>
 
+        <FooterLinkGroup title="Services" links={serviceLinks} />
         <FooterLinkGroup title="Products" links={productLinks} />
         <FooterLinkGroup title="Resources" links={resourceLinks} />
 
@@ -71,7 +79,7 @@ export default async function SiteFooter() {
 
       <div className="border-t border-foreground/6">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-xs text-foreground/60 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
-          <p>© 2026 Itqaan. All rights reserved.</p>
+          <p>© 2026 {BRAND.legalName}. All rights reserved.</p>
           <div>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               <li>

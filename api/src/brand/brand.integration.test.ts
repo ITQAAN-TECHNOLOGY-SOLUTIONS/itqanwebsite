@@ -28,8 +28,8 @@ describe.skipIf(!TEST_DB)("brand identity (integration, real database)", () => {
   const auth = (role: "ADMIN" | "EDITOR") => ({ Authorization: `Bearer ${tokens[role]}` });
 
   const NEW_COLORS = { primary: "#1f6feb", secondary: "#f2b705", accent: "#102a43" };
-  const upload = async (purpose: "LOGO" | "CONTENT") => {
-    const png = await sharp({ create: { width: 2400, height: 600, channels: 4, background: "#425aa8" } }).png().toBuffer();
+  const upload = async (purpose: "LOGO" | "CONTENT", size: { width: number; height: number } = { width: 2400, height: 600 }) => {
+    const png = await sharp({ create: { ...size, channels: 4, background: "#425aa8" } }).png().toBuffer();
     const res = await request(app).post("/api/admin/media").set(auth("ADMIN")).attach("file", png, "logo.png").field("purpose", purpose).expect(201);
     return res.body.item as MediaItem;
   };
@@ -116,6 +116,38 @@ describe.skipIf(!TEST_DB)("brand identity (integration, real database)", () => {
 
     await request(app).put("/api/admin/brand").set(auth("ADMIN")).send({ colors: NEW_COLORS, logoId: null, logoDarkId: null }).expect(200);
     await request(app).delete(`/api/admin/media/${logo.id}`).set(auth("ADMIN")).expect(204);
+  });
+
+  it("saves a square favicon, keeps it when not sent and protects it from deletion", async () => {
+    const icon = await upload("LOGO", { width: 512, height: 512 });
+    const saved = (
+      await request(app).put("/api/admin/brand").set(auth("ADMIN")).send({ colors: NEW_COLORS, logoId: null, logoDarkId: null, faviconId: icon.id }).expect(200)
+    ).body as BrandSettings;
+    expect(saved.favicon).toEqual({ id: icon.id, url: icon.url, width: 512, height: 512, altText: "" });
+    expect(((await request(app).get("/api/brand")).body as BrandSettings).favicon?.url).toBe(icon.url);
+
+    // Older clients that don't send faviconId leave it unchanged.
+    await request(app).put("/api/admin/brand").set(auth("ADMIN")).send({ colors: NEW_COLORS, logoId: null, logoDarkId: null }).expect(200);
+    expect(((await request(app).get("/api/brand")).body as BrandSettings).favicon?.id).toBe(icon.id);
+
+    const blocked = await request(app).delete(`/api/admin/media/${icon.id}`).set(auth("ADMIN")).expect(409);
+    expect(blocked.body.error.message).toContain("Brand identity: favicon");
+
+    await request(app).put("/api/admin/brand").set(auth("ADMIN")).send({ colors: NEW_COLORS, logoId: null, logoDarkId: null, faviconId: null }).expect(200);
+    expect(((await request(app).get("/api/brand")).body as BrandSettings).favicon).toBeNull();
+    await request(app).delete(`/api/admin/media/${icon.id}`).set(auth("ADMIN")).expect(204);
+  });
+
+  it("refuses favicons that are wide, too small or not logos", async () => {
+    const put = (faviconId: string) =>
+      request(app).put("/api/admin/brand").set(auth("ADMIN")).send({ colors: NEW_COLORS, logoId: null, logoDarkId: null, faviconId }).expect(400);
+    const wide = await upload("LOGO");
+    expect((await put(wide.id)).body.error.details[0]).toEqual({ path: "faviconId", message: "The icon must be square" });
+    const tiny = await upload("LOGO", { width: 32, height: 32 });
+    expect((await put(tiny.id)).body.error.details[0].message).toContain("at least 48");
+    const photo = await upload("CONTENT", { width: 512, height: 512 });
+    expect((await put(photo.id)).body.error.details[0].message).toBe("This image was not uploaded as a logo");
+    expect(await db.brandSettings.count()).toBe(0);
   });
 
   it("keeps a single settings row however often it is saved", async () => {

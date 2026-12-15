@@ -116,6 +116,7 @@ model Media {
 
   brandLogoFor     BrandSettings[] @relation("BrandLogo")
   brandLogoDarkFor BrandSettings[] @relation("BrandLogoDark")
+  brandFaviconFor  BrandSettings[] @relation("BrandFavicon")
   productCovers    Product[]       @relation("ProductCover")
   productImages    ProductImage[]
   subProductCovers SubProduct[]      @relation("SubProductCover")
@@ -141,6 +142,9 @@ model BrandSettings {
   logo           Media?   @relation("BrandLogo", fields: [logoId], references: [id], onDelete: SetNull)
   logoDarkId     String?
   logoDark       Media?   @relation("BrandLogoDark", fields: [logoDarkId], references: [id], onDelete: SetNull)
+  /// Square browser-tab icon (purpose LOGO). Null = the drawn "I" mark in the Primary colour.
+  faviconId      String?
+  favicon        Media?   @relation("BrandFavicon", fields: [faviconId], references: [id], onDelete: SetNull)
   updatedAt      DateTime @updatedAt
   updatedById    String?
   updatedBy      User?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)

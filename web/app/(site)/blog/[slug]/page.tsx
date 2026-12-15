@@ -26,9 +26,9 @@ export async function generateMetadata({
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Article not found | Itqaan" };
+  if (!post) return { title: "Article not found | ITQAN" };
   return {
-    title: post.seoTitle || `${post.title} | Itqaan`,
+    title: post.seoTitle || `${post.title} | ITQAN`,
     description: post.seoDescription || post.excerpt,
     openGraph: {
       type: "article",

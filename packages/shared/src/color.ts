@@ -11,7 +11,6 @@ export const hexColorSchema = z
   .regex(HEX_COLOR_PATTERN, "Use a 6-digit hex colour such as #425AA8")
   .transform((value) => value.toUpperCase());
 
-export type HexColor = z.output<typeof hexColorSchema>;
 
 /** WCAG 2.x minimum contrast ratios. */
 export const WCAG_AA = {

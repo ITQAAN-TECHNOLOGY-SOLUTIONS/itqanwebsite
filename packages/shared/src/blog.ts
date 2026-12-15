@@ -27,7 +27,6 @@ export const articleBlockSchema = z.discriminatedUnion("type", [
 ]);
 export type ArticleBlockInput = z.input<typeof articleBlockSchema>;
 export type ArticleBlock = z.output<typeof articleBlockSchema>;
-export const ARTICLE_BLOCK_TYPES = ["p", "h2", "h3", "ul", "ol", "quote", "image"] as const;
 
 /** Words in an article, for the reading time (about 220 words a minute). */
 export function readingMinutes(blocks: readonly ArticleBlock[]): number {
@@ -96,9 +95,6 @@ export const blogPostListQuerySchema = z.object({
   status: z.enum([...PUBLISH_STATUSES, "SCHEDULED"]).optional(),
   categoryId: idSchema.optional(),
 });
-
-/** An image block with the image details the website needs. */
-export type ArticleImage = ProductImage;
 
 export type BlogPost = Omit<BlogPostData, "coverMediaId" | "publishedAt"> & {
   id: string;

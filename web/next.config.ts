@@ -32,8 +32,28 @@ const securityHeaders = [
   ...(process.env.NODE_ENV === "production" ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }] : []),
 ];
 
+/** Service addresses from before the 2026 profile, sent to the closest new page. */
+const OLD_SERVICE_PAGES: Record<string, string> = {
+  "custom-software": "/services/custom-software-solutions",
+  "web-development": "/services/web-application-development",
+  "mobile-apps": "/services/mobile-application-development",
+  "business-systems": "/services/enterprise-systems",
+  "network-infrastructure": "/services/it-infrastructure-networks",
+  "it-security": "/services/cybersecurity-consultancy",
+  "systems-integration": "/services/it-infrastructure-networks",
+  "web-hosting": "/services/cloud-data-management",
+  "domains-email": "/services/cloud-data-management",
+  "cloud-servers": "/services/cloud-data-management",
+  "it-consultancy": "/services/it-consultancy-digital-transformation",
+  "managed-support": "/services/it-infrastructure-networks",
+  "digital-transformation": "/services/it-consultancy-digital-transformation",
+};
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return Object.entries(OLD_SERVICE_PAGES).map(([slug, destination]) => ({ source: `/services/${slug}`, destination, permanent: true }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

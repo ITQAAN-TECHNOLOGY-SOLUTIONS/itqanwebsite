@@ -10,17 +10,17 @@ export default function StartToday() {
             Start today
           </p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground">
-            Enough talk. Let&apos;s build.
+            Have a project in mind?
           </h2>
           <p className="mt-2 text-sm text-foreground/70">
-            Let&apos;s make your business flourish with Itqaan.
+            Tell us what you need. The first meeting is free.
           </p>
         </div>
         <Link
           href="#contact-form"
           className="inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
-          Talk to our team
+          Book a free consultation
           <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>

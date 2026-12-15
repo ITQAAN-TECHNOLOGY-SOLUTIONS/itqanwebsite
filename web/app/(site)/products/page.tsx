@@ -10,10 +10,11 @@ import SampleBadge from "@/components/products/SampleBadge";
 import { cn } from "@/lib/utils";
 import { ProductIcon } from "@/lib/product-icons";
 import { getProducts } from "@/lib/products";
+import { titleFor } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Products | Itqaan",
-  description: "Ready-to-use systems from ITQAAN for education, healthcare, retail and more.",
+  title: titleFor("Products"),
+  description: "Ready-made systems from ITQAN Technology Solution (ITS) for schools, clinics and shops. Coming soon: request a demo.",
 };
 
 const LIME_INK = "text-secondary-ink";
@@ -29,11 +30,11 @@ export default async function ProductsPage() {
             Our Products
           </span>
           <h1 className="mx-auto mt-6 max-w-4xl text-balance text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-7xl">
-            Ready-made systems, built for <span className={LIME_INK}>how you work</span>
+            Ready-made systems <span className={LIME_INK}>we set up for you</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-foreground/70 sm:text-xl sm:leading-8">
-            Proven software for schools, clinics, shops and more, set up for
-            your organization and supported by our team.
+            School Management, Clinic Management and Inventory &amp; POS are
+            coming soon. Request a demo and we&apos;ll show you how they work.
           </p>
         </section>
 
@@ -95,7 +96,7 @@ export default async function ProductsPage() {
                       <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                     <Link
-                      href="/contact"
+                      href="/contact?need=demo"
                       className="inline-flex h-12 items-center rounded-full px-6 text-sm font-semibold text-foreground ring-1 ring-foreground/15 transition hover:ring-foreground/40"
                     >
                       Request a demo
@@ -111,7 +112,7 @@ export default async function ProductsPage() {
           <CtaBand
             title="Need something tailored?"
             text="If none of our products is quite right, we can adapt one or build a system around how your organization works."
-            primary={{ label: "Request a Demo", href: "/contact" }}
+            primary={{ label: "Request a demo", href: "/contact?need=demo" }}
             secondary={{ label: "Custom Software", href: "/services/custom-software" }}
           />
         </div>

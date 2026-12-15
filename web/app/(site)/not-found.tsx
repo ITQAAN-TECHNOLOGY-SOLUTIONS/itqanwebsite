@@ -20,7 +20,7 @@ export default function NotFound() {
             </span>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground/45">
-                Itqaan Technology Solutions
+                ITQAN Technology Solution
               </p>
               <p className="mt-0.5 text-sm font-semibold text-foreground/75">
                 Error 404
@@ -29,9 +29,9 @@ export default function NotFound() {
           </div>
 
           <h1 className="mt-8 text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl">
-            This page has taken a{" "}
+            Page{" "}
             <span className="relative inline-block text-secondary">
-              wrong turn.
+              not found
               <span
                 aria-hidden
                 className="absolute -bottom-1 left-0 h-1 w-2/3 rounded-full bg-secondary/30"
@@ -39,8 +39,7 @@ export default function NotFound() {
             </span>
           </h1>
           <p className="mt-6 max-w-lg text-base leading-7 text-foreground/65 sm:text-lg sm:leading-8">
-            We can&apos;t find the page you&apos;re looking for. The address
-            might be incorrect, or the page may have moved.
+            Sorry, we can&apos;t find this page.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -49,13 +48,13 @@ export default function NotFound() {
               className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white shadow-[0_12px_24px_-14px_color-mix(in_oklab,var(--ink)_75%,transparent)] transition hover:-translate-y-0.5 hover:bg-[color-mix(in_oklab,var(--accent),white_8%)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" />
-              Back to homepage
+              Go to home page
             </Link>
             <Link
-              href="/services"
+              href="/contact"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-foreground/10 bg-card px-6 text-sm font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              Explore services
+              Contact us
               <ArrowUpRight aria-hidden className="size-4" />
             </Link>
           </div>

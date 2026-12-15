@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { CircleAlert, CircleCheck, LoaderCircle, RotateCcw, TriangleAlert } from "lucide-react";
 
 import {
   BRAND_COLOR_DEFAULTS,
   HEX_COLOR_PATTERN,
+  brandForegrounds,
   checkBrandContrast,
   type BrandColorKey,
   type BrandColors,
@@ -17,10 +19,11 @@ import {
 
 import { saveBrandAction } from "@/app/admin/(dashboard)/brand/actions";
 import { dateTimeFormat } from "@/components/admin/media/format";
+import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 import BrandPreview from "./BrandPreview";
-import LogoField from "./LogoField";
+import LogoField, { isFaviconShape } from "./LogoField";
 
 const COLOR_FIELDS: { key: BrandColorKey; label: string; hint: string }[] = [
   { key: "primary", label: "Primary", hint: "Buttons, links, the logo wordmark and focus rings" },
@@ -32,7 +35,7 @@ const toLogo = (m: MediaItem): BrandLogoImage => ({ id: m.id, url: m.url, width:
 
 /**
  * Brand Identity Settings: colour pickers with hex fields, accessibility
- * checks, logo choice from the media library and a live light/dark preview.
+ * checks, logo and favicon choice from the media library and a live light/dark preview.
  * Nothing changes on the website until "Save changes".
  */
 export default function BrandForm({ initial, logos }: { initial: BrandSettings; logos: MediaItem[] }) {
@@ -42,6 +45,7 @@ export default function BrandForm({ initial, logos }: { initial: BrandSettings; 
   const [hexDrafts, setHexDrafts] = useState<BrandColors>(initial.colors);
   const [logo, setLogo] = useState<BrandLogoImage | null>(initial.logo);
   const [logoDark, setLogoDark] = useState<BrandLogoImage | null>(initial.logoDark);
+  const [favicon, setFavicon] = useState<BrandLogoImage | null>(initial.favicon);
   const [library, setLibrary] = useState<BrandLogoImage[]>(logos.map(toLogo));
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
@@ -50,7 +54,8 @@ export default function BrandForm({ initial, logos }: { initial: BrandSettings; 
   const dirty =
     COLOR_FIELDS.some(({ key }) => colors[key] !== saved.colors[key]) ||
     (logo?.id ?? null) !== (saved.logo?.id ?? null) ||
-    (logoDark?.id ?? null) !== (saved.logoDark?.id ?? null);
+    (logoDark?.id ?? null) !== (saved.logoDark?.id ?? null) ||
+    (favicon?.id ?? null) !== (saved.favicon?.id ?? null);
   const isDefault = COLOR_FIELDS.every(({ key }) => colors[key] === BRAND_COLOR_DEFAULTS[key]);
 
   function setColor(key: BrandColorKey, value: string) {
@@ -62,7 +67,12 @@ export default function BrandForm({ initial, logos }: { initial: BrandSettings; 
 
   function save() {
     startTransition(async () => {
-      const result = await saveBrandAction({ colors, logoId: logo?.id ?? null, logoDarkId: logoDark?.id ?? null });
+      const result = await saveBrandAction({
+        colors,
+        logoId: logo?.id ?? null,
+        logoDarkId: logoDark?.id ?? null,
+        faviconId: favicon?.id ?? null,
+      });
       if (!result.ok) {
         setMessage({ kind: "error", text: result.error });
         return;
@@ -80,6 +90,7 @@ export default function BrandForm({ initial, logos }: { initial: BrandSettings; 
     setHexDrafts(saved.colors);
     setLogo(saved.logo);
     setLogoDark(saved.logoDark);
+    setFavicon(saved.favicon);
     setMessage(null);
   }
 
@@ -197,6 +208,48 @@ export default function BrandForm({ initial, logos }: { initial: BrandSettings; 
               onUploaded={(l) => setLibrary((all) => [l, ...all])}
               tone="dark"
             />
+          </div>
+        </section>
+
+        {/* Favicon */}
+        <section aria-labelledby="favicon-heading" className="rounded-2xl bg-card p-5 ring-1 ring-border sm:p-6">
+          <h2 id="favicon-heading" className="font-semibold">
+            Favicon
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            The small icon in browser tabs, bookmarks and phone home screens. Without one, the “I” mark is drawn in the Primary colour.
+          </p>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 sm:items-start">
+            <LogoField
+              kind="favicon"
+              label="Favicon"
+              hint="Square PNG or WebP, 512×512 is ideal"
+              value={favicon}
+              onChange={(f) => (setFavicon(f), setMessage(null))}
+              library={library.filter(isFaviconShape)}
+              onUploaded={(l) => setLibrary((all) => [l, ...all])}
+              tone="light"
+            />
+            <div>
+              <p className="text-sm font-semibold">In a browser tab</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">How it looks at 16 px</p>
+              <div className="mt-3 rounded-2xl bg-muted p-3 pb-0 ring-1 ring-border">
+                <div className="flex max-w-60 items-center gap-2 rounded-t-xl bg-card px-3 py-2.5 shadow-sm">
+                  {favicon ? (
+                    <Image src={favicon.url} alt="" width={16} height={16} unoptimized className="size-4 shrink-0 object-contain" />
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="flex size-4 shrink-0 items-center justify-center rounded-[4px]"
+                      style={{ backgroundColor: colors.primary }}
+                    >
+                      <span className="h-2 w-0.5 rounded-[1px]" style={{ backgroundColor: brandForegrounds(colors).primary }} />
+                    </span>
+                  )}
+                  <span className="truncate text-xs">{BRAND.fullName}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </div>

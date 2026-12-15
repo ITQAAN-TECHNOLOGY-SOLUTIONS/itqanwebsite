@@ -20,10 +20,10 @@ export default async function HomeProducts() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <SectionIntro
             id="home-products-heading"
-            eyebrow="Our Products"
-            title="Ready-made systems for"
-            highlight="how you work"
-            text="Proven software for schools, clinics and shops, set up for your organization and supported by our team."
+            eyebrow="Our products"
+            title="Ready-made systems,"
+            highlight="coming soon"
+            text="School Management, Clinic Management and Inventory & POS: systems we set up for you. Request a demo."
           />
 
           <ul className="mt-12 grid gap-6 sm:mt-16 md:grid-cols-2 xl:grid-cols-3">

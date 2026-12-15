@@ -1,5 +1,5 @@
 /**
- * Imports the five sample blog posts (with their categories and cover photos)
+ * Imports the starter blog posts (with their categories and cover photos)
  * into an empty blog, so the website shows what it showed before the blog
  * moved to the database. Does nothing if any post already exists.
  *
@@ -65,7 +65,7 @@ try {
       await db.blogPost.create({ data: { ...data, publishedAt: new Date(data.publishedAt!), body: data.body, updatedById: author.id } });
       console.log(`  ✓ ${sample.title}`);
     }
-    console.log(`Imported ${SAMPLE_POSTS.length} sample posts in ${SAMPLE_BLOG_CATEGORIES.length} categories.`);
+    console.log(`Imported ${SAMPLE_POSTS.length} starter posts in ${SAMPLE_BLOG_CATEGORIES.length} categories.`);
   }
 } finally {
   await db.$disconnect();

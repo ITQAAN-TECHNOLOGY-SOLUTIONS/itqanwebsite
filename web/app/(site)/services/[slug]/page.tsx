@@ -8,6 +8,8 @@ import NotchedCard from "@/components/services/NotchedCard";
 import PageBanner from "@/components/services/PageBanner";
 import RevealOnScroll from "@/components/services/RevealOnScroll";
 import ServiceSidebar from "@/components/services/ServiceSidebar";
+import { titleFor } from "@/lib/brand";
+import { HOW_WE_WORK } from "@/lib/company";
 import { ALL_SERVICES, getService } from "@/lib/services";
 
 /** Every service page is generated at build time from lib/services.ts. */
@@ -20,9 +22,9 @@ export async function generateMetadata({
 }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
-  if (!service) return { title: "Service not found | Itqaan" };
+  if (!service) return { title: "Service not found | ITQAN" };
   return {
-    title: `${service.title} | Itqaan`,
+    title: titleFor(service.title),
     description: service.summary,
   };
 }
@@ -108,11 +110,7 @@ async function ServiceContent({
             </header>
 
             <div className="mt-6 space-y-4 text-base leading-8 text-foreground/75 sm:text-lg">
-              {service.intro.map((paragraph) => (
-                <p key={paragraph.slice(0, 32)} data-reveal>
-                  {paragraph}
-                </p>
-              ))}
+              <p data-reveal>{service.summary}</p>
             </div>
 
             {/* What's included */}
@@ -122,7 +120,7 @@ async function ServiceContent({
               className="mt-10 rounded-[1.75rem] bg-accent p-7 text-white sm:p-9"
             >
               <h3 id="included-heading" className="text-xl font-semibold sm:text-2xl">
-                What&apos;s included
+                What we do
               </h3>
               <ul className="mt-6 grid gap-3.5 sm:grid-cols-2">
                 {service.includes.map((item) => (
@@ -134,7 +132,7 @@ async function ServiceContent({
               </ul>
             </section>
 
-            {/* Process (shared by the category) */}
+            {/* How we work (the same for every service, lib/company.ts) */}
             <section aria-labelledby="process-heading" className="mt-16">
               <h3
                 id="process-heading"
@@ -143,8 +141,8 @@ async function ServiceContent({
               >
                 How we <span className={LIME_INK}>work</span>
               </h3>
-              <ol className="mt-7 grid gap-4 sm:grid-cols-2">
-                {category.process.map((step, i) => (
+              <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {HOW_WE_WORK.map((step, i) => (
                   <li
                     key={step.title}
                     data-reveal
@@ -158,30 +156,6 @@ async function ServiceContent({
                   </li>
                 ))}
               </ol>
-            </section>
-
-            {/* Benefits */}
-            <section aria-labelledby="benefits-heading" className="mt-16">
-              <h3
-                id="benefits-heading"
-                data-reveal
-                className="text-2xl font-semibold tracking-[-0.02em] text-foreground sm:text-3xl"
-              >
-                Why choose <span className={LIME_INK}>ITQAAN</span>
-              </h3>
-              <ul className="mt-7 grid gap-4 sm:grid-cols-3">
-                {service.benefits.map((benefit) => (
-                  <li
-                    key={benefit.title}
-                    data-reveal
-                    className="rounded-[1.5rem] bg-muted p-6"
-                  >
-                    <span aria-hidden className="block h-1 w-8 rounded-full bg-secondary" />
-                    <h4 className="mt-4 font-semibold text-foreground">{benefit.title}</h4>
-                    <p className="mt-2 text-sm leading-6 text-foreground/70">{benefit.text}</p>
-                  </li>
-                ))}
-              </ul>
             </section>
 
             {/* FAQ */}
@@ -242,8 +216,8 @@ async function ServiceContent({
 
         <div className="pt-20 sm:pt-28">
           <CtaBand
-            title={`Let's talk about ${service.title.toLowerCase()}`}
-            text="Tell us about your project and we'll get back to you with practical advice and a clear quote."
+            title="Have a project in mind?"
+            text="Tell us what you need. The first meeting is free, and then we send you a clear plan and price."
           />
         </div>
       </RevealOnScroll>

@@ -14,10 +14,10 @@ export default async function HomeBlog() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <SectionIntro
             id="home-blog-heading"
-            eyebrow="From Our Blog"
-            title="Insights to help you"
-            highlight="grow with technology"
-            text="Practical guides and ideas from our team on software, cloud, security and running a modern organization."
+            eyebrow="Blog"
+            title="Short, useful articles"
+            highlight="about technology and security"
+            text="Simple guides from our team to help your organization work better and stay safe online."
           />
           <div className="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (

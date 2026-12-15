@@ -31,9 +31,9 @@ export async function generateMetadata({
 }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProduct(slug);
-  if (!product) return { title: "Product not found | Itqaan" };
+  if (!product) return { title: "Product not found | ITQAN" };
   return {
-    title: product.seoTitle || `${product.name} | Itqaan`,
+    title: product.seoTitle || `${product.name} | ITQAN`,
     description: product.seoDescription || product.description,
     openGraph: product.cover ? { images: [{ url: product.cover.url, width: product.cover.width, height: product.cover.height }] } : undefined,
   };
@@ -88,7 +88,7 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[slug]">, "p
             ))}
           </nav>
           <Link
-            href="/contact"
+            href="/contact?need=demo"
             className="shrink-0 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary"
           >
             Request a demo
@@ -132,7 +132,7 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[slug]">, "p
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
-              href="/contact"
+              href="/contact?need=demo"
               className="group inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-white shadow-lg shadow-ink/20 transition hover:bg-primary"
             >
               Request a demo
@@ -352,7 +352,7 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[slug]">, "p
           <CtaBand
             title={`See the ${product.name.toLowerCase()} in action`}
             text="Book a demo and we'll show you how it fits your organization."
-            primary={{ label: "Request a Demo", href: "/contact" }}
+            primary={{ label: "Request a demo", href: "/contact?need=demo" }}
             secondary={{ label: "All Products", href: "/products" }}
           />
         </div>

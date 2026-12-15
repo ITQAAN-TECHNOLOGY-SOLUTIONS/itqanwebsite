@@ -19,7 +19,6 @@ export const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1, "Enter your password").max(128),
 });
-export type LoginInput = z.input<typeof loginSchema>;
 
 /** POST /api/auth/refresh and /api/auth/logout */
 export const refreshSchema = z.object({

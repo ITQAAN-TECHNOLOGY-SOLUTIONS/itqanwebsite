@@ -1,37 +1,21 @@
 import type { Metadata } from "next";
-import { Handshake, ShieldCheck, Target } from "lucide-react";
 
 import CtaBand from "@/components/services/CtaBand";
 import NotchedCard from "@/components/services/NotchedCard";
 import PageBanner from "@/components/services/PageBanner";
 import RevealOnScroll from "@/components/services/RevealOnScroll";
-import { SERVICE_CATEGORIES } from "@/lib/services";
+import { titleFor } from "@/lib/brand";
+import { HOW_WE_WORK } from "@/lib/company";
+import { ALL_SERVICES, SERVICE_CATEGORIES } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Services | Itqaan",
+  title: titleFor("Services"),
   description:
-    "Software development, ICT solutions, cloud and infrastructure, and IT consultancy and support from ITQAAN Technology Solutions.",
+    "14 technology services in 4 areas from ITQAN Technology Solution (ITS): software and applications, cybersecurity, data, cloud and AI, and IT consultancy and infrastructure.",
 };
 
 const LIME_INK = "text-secondary-ink";
 
-const VALUES = [
-  {
-    icon: Target,
-    title: "Built around your goals",
-    text: "We start with what you want to achieve, then choose the technology to match.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Secure and reliable",
-    text: "Security, backups and quality checks are part of every project from day one.",
-  },
-  {
-    icon: Handshake,
-    title: "Support that stays",
-    text: "We're here after launch to maintain, improve and answer questions.",
-  },
-];
 
 export default function ServicesPage() {
   return (
@@ -42,7 +26,7 @@ export default function ServicesPage() {
             Our Digital <span className="text-secondary-ink">Services</span>
           </>
         }
-        description="Technology services that help businesses, institutions and organizations grow, operate efficiently and thrive."
+        description="Technology services for organizations in Somalia and the region."
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
@@ -53,40 +37,22 @@ export default function ServicesPage() {
             <div data-reveal>
               <p className="flex items-center gap-2 text-sm font-medium text-foreground/70">
                 <span aria-hidden className="size-2 rounded-full bg-secondary" />
-                Service Overview
+                Our services
               </p>
               <h2 className="mt-4 text-balance text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">
-                Everything your organization needs to{" "}
-                <span className={LIME_INK}>go digital</span>
+                {ALL_SERVICES.length} services in{" "}
+                <span className={LIME_INK}>{SERVICE_CATEGORIES.length} areas</span>
               </h2>
             </div>
             <p
               data-reveal
               className="max-w-xl text-base leading-7 text-foreground/70 sm:text-lg sm:leading-8 lg:pb-2"
             >
-              Whether you need a website, a business system, a reliable network
-              or someone to keep your IT running, our team plans, builds and
-              supports it with you.
+              Software, cybersecurity, data and IT support from one team, planned
+              around your goals and budget.
             </p>
           </div>
 
-          <ul className="mt-12 grid gap-4 sm:grid-cols-3">
-            {VALUES.map(({ icon: Icon, title, text }) => (
-              <li
-                key={title}
-                data-reveal
-                className="flex gap-4 rounded-[1.5rem] bg-muted p-6"
-              >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-secondary">
-                  <Icon aria-hidden className="size-5" />
-                </span>
-                <div>
-                  <h3 className="font-semibold text-foreground">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-foreground/70">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* One block per category */}
@@ -136,6 +102,25 @@ export default function ServicesPage() {
             </ul>
           </section>
         ))}
+
+        {/* How we work (profile) */}
+        <section aria-labelledby="how-heading" className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 sm:pt-28 lg:px-10">
+          <h2 id="how-heading" data-reveal className="text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-foreground sm:text-[2.6rem]">
+            How we <span className={LIME_INK}>work</span>
+          </h2>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {HOW_WE_WORK.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} data-reveal className="rounded-[1.5rem] bg-muted p-6">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-secondary">
+                  <Icon aria-hidden className="size-5" />
+                </span>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-foreground/45">Step {i + 1}</p>
+                <h3 className="mt-1 font-semibold text-foreground">{title}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-foreground/70">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <div className="pt-20 sm:pt-28">
           <CtaBand secondary={null} />

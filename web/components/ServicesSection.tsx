@@ -32,16 +32,16 @@ export default function ServicesSection() {
               className="flex items-center gap-2 text-sm font-medium text-foreground/70"
             >
               <span aria-hidden className="size-2 rounded-full bg-secondary" />
-              What We Do
+              What we do
             </p>
             <h2
               id="services-heading"
               data-reveal
               className="mt-4 text-balance text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.4rem]"
             >
-              Solutions built to power{" "}
+              Technology services for{" "}
               <span className="text-secondary-ink">
-                your growth
+                your organization
               </span>
             </h2>
           </div>
@@ -49,9 +49,8 @@ export default function ServicesSection() {
             data-reveal
             className="max-w-xl text-base leading-7 text-foreground/70 sm:text-lg sm:leading-8 lg:pb-2"
           >
-            From custom software to cloud infrastructure, our team designs,
-            builds and supports the technology your organization runs on, so
-            you can focus on what you do best.
+            We build software, protect your systems and help your organization
+            grow with technology, in Somalia and the region.
           </p>
         </div>
 
@@ -74,7 +73,7 @@ export default function ServicesSection() {
             href="/services"
             className="group inline-flex h-12 items-center gap-2.5 rounded-full border border-foreground/15 px-7 text-base font-semibold text-foreground transition hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            Explore All Services
+            Our services
             <ArrowRight
               aria-hidden
               className="size-4 transition-transform group-hover:translate-x-1"

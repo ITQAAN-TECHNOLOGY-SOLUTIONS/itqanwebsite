@@ -42,7 +42,7 @@ function productsMenu(products: ProductNavItem[]): MegaMenuConfig {
       eyebrow: "Custom build",
       title: "Need something tailored?",
       text: "We can adapt one of our products or build a system around how your organization works.",
-      cta: { label: "Request a demo", href: "/contact" },
+      cta: { label: "Request a demo", href: "/contact?need=demo" },
     },
   };
 }

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CONSULTATION_CTA } from "@/lib/brand";
 
 /** Closing call to action used at the bottom of the services pages. */
 export default function CtaBand({
   title = "Ready to start your next project?",
   text = "Tell us what you need and we'll get back to you with practical advice and a clear quote.",
-  primary = { label: "Request a Quote", href: "/contact" },
-  secondary = { label: "Explore All Services", href: "/services" },
+  primary = CONSULTATION_CTA,
+  secondary = { label: "Our services", href: "/services" },
 }: {
   title?: string;
   text?: string;

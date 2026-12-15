@@ -51,20 +51,15 @@ export default async function OverviewPage() {
         <h2 id="modules-heading" className="text-lg font-semibold">
           Content management
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">Sections marked with a phase are being built and open as each one is ready.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Jump to any section of the dashboard.</p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-          {modules.map(({ label, href, description, icon: Icon, phase }) => {
+          {modules.map(({ label, href, description, icon: Icon }) => {
             const body = (
               <>
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Icon aria-hidden className="size-5" />
                   </span>
-                  {phase ? (
-                    <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">Phase {phase}</span>
-                  ) : (
-                    <span className="rounded-full bg-success/12 px-2.5 py-1 text-xs font-semibold text-success">Open</span>
-                  )}
                 </div>
                 <h3 className="mt-4 font-semibold">{label}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{description}</p>
@@ -72,16 +67,12 @@ export default async function OverviewPage() {
             );
             return (
               <li key={label}>
-                {phase ? (
-                  <div className="h-full rounded-2xl bg-card p-5 ring-1 ring-border">{body}</div>
-                ) : (
-                  <Link
-                    href={href}
-                    className="block h-full rounded-2xl bg-card p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-md hover:ring-primary/40 focus-visible:outline-2 focus-visible:outline-ring"
-                  >
-                    {body}
-                  </Link>
-                )}
+                <Link
+                  href={href}
+                  className="block h-full rounded-2xl bg-card p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-md hover:ring-primary/40 focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  {body}
+                </Link>
               </li>
             );
           })}
@@ -91,7 +82,7 @@ export default async function OverviewPage() {
       <section aria-labelledby="security-heading" className="mt-10 rounded-2xl bg-card p-6 ring-1 ring-border">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-success/12 text-success">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <ShieldCheck aria-hidden className="size-5" />
             </span>
             <div>

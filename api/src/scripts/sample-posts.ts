@@ -1,18 +1,17 @@
 import type { ArticleBlockInput } from "@itqaan/shared";
 
 /**
- * The five SAMPLE blog posts that were hard-coded in web/lib/blog.ts until
- * Phase 8 (placeholders written to show the design; cover photos from
- * Unsplash, free to use). Imported by import-sample-posts.ts. Replace them
- * with ITQAAN's real articles before launch (Phase 9).
+ * The three starter blog posts from the ITS Company Profile 2026
+ * (docs/ITS - Website Pages and Content): short, useful articles about
+ * technology and security. Imported by import-sample-posts.ts. Review the
+ * wording and the author before launch. Cover photos are from Unsplash (free
+ * to use).
  */
 
 export const SAMPLE_BLOG_CATEGORIES = [
-  { name: "Insight", slug: "insight", color: "secondary", sortOrder: 0 },
-  { name: "Software", slug: "software", color: "primary", sortOrder: 1 },
-  { name: "Cloud", slug: "cloud", color: "#0171E3", sortOrder: 2 },
-  { name: "Security", slug: "security", color: "accent", sortOrder: 3 },
-  { name: "Business", slug: "business", color: "#73903A", sortOrder: 4 },
+  { name: "Security", slug: "security", color: "accent", sortOrder: 0 },
+  { name: "Digital transformation", slug: "digital-transformation", color: "secondary", sortOrder: 1 },
+  { name: "Software", slug: "software", color: "primary", sortOrder: 2 },
 ] as const;
 
 type SamplePost = {
@@ -30,190 +29,69 @@ type SamplePost = {
 
 export const SAMPLE_POSTS: SamplePost[] = [
   {
-    slug: "digital-transformation-guide",
-    title: "A practical guide to digital transformation for growing organizations",
-    excerpt:
-      "Moving from paper and spreadsheets to digital tools doesn't have to be overwhelming. Here's a step-by-step way to start.",
-    category: "Insight",
+    slug: "protect-your-organization-online",
+    title: "5 simple ways to protect your organization online",
+    excerpt: "Strong passwords, updates, backups, staff training and limited access.",
+    category: "Security",
+    date: "2026-12-01",
+    cover: "cyber-security.jpg",
+    coverAlt: "A laptop screen showing a security lock",
+    featured: true,
+    body: [
+      { type: "p", text: "Most online attacks don't need advanced skills. They succeed because of simple gaps: a weak password, a missing update, or a staff member who clicks the wrong link. The good news is that five simple habits close most of these gaps." },
+      { type: "h2", text: "1. Use strong passwords" },
+      { type: "p", text: "Use long passwords that are different for every account. A password manager makes this easy. Turn on two-step login wherever you can, especially for email and banking." },
+      { type: "h2", text: "2. Keep everything updated" },
+      { type: "p", text: "Updates fix security holes. Turn on automatic updates for computers, phones, routers and the software you use every day." },
+      { type: "h2", text: "3. Back up your data" },
+      { type: "p", text: "Keep regular backups in a separate, safe place, and test that you can restore them. If something goes wrong, backups let you recover quickly." },
+      { type: "h2", text: "4. Train your staff" },
+      { type: "p", text: "Show your team how to spot suspicious emails and messages, and make it easy to report them. A short session every few months makes a big difference." },
+      { type: "h2", text: "5. Limit access" },
+      { type: "p", text: "Give each person access only to what they need for their work, and remove access when someone leaves." },
+      { type: "quote", text: "Security is not one big project. It is a few good habits, done every day." },
+      { type: "p", text: "Not sure where to start? Book a free consultation and we'll help you find your biggest risks." },
+    ],
+  },
+  {
+    slug: "from-paper-to-digital",
+    title: "From paper to digital: where to start",
+    excerpt: "Start small, choose one process and measure the result.",
+    category: "Digital transformation",
     date: "2026-11-24",
     cover: "digital-transformation.jpg",
     coverAlt: "Two colleagues discussing a project at a laptop",
-    featured: true,
     body: [
-      {
-        type: "p",
-        text: "Many organizations still run important work on paper forms, spreadsheets and long chains of messages. It works, until it doesn't: information gets lost, the same data is typed twice, and nobody has a clear picture of what's happening.",
-      },
-      {
-        type: "p",
-        text: "Digital transformation simply means changing how you work so that technology removes those problems. It isn't about buying the most software; it's about choosing the right changes in the right order.",
-      },
-      { type: "h2", text: "Start with your processes, not with software" },
-      {
-        type: "p",
-        text: "Before looking at any tool, write down how work actually flows today. Who requests what? Where is information stored? Where do delays and mistakes happen most often? The answers show you where technology will make the biggest difference.",
-      },
-      { type: "h2", text: "Five steps to get started" },
-      {
-        type: "ol",
-        items: [
-          "Map your key processes and pick the one causing the most pain.",
-          "Define what success looks like, such as faster approvals or fewer errors.",
-          "Choose a tool or build a solution that fits that process.",
-          "Move your existing data across carefully and train the people who will use it.",
-          "Review the results after a few weeks, then move on to the next process.",
-        ],
-      },
-      {
-        type: "quote",
-        text: "The best transformations start small, show results quickly, and build confidence for the next step.",
-      },
-      { type: "h2", text: "Bring your team along" },
-      {
-        type: "p",
-        text: "New systems only succeed when people use them. Involve staff early, explain why the change helps them, and offer practical training. Small wins, like a report that now takes minutes instead of days, are the best way to build support.",
-      },
-      {
-        type: "p",
-        text: "If you're not sure where to begin, a short review of your current processes is the best first step. It gives you a clear, prioritized plan instead of a long list of tools.",
-      },
+      { type: "p", text: "Moving from paper files and spreadsheets to digital tools can feel like a huge job. It doesn't have to be. The organizations that succeed start small and build from there." },
+      { type: "h2", text: "Start small" },
+      { type: "p", text: "Don't try to change everything at once. A small first step is easier to plan, cheaper to try and quicker to show results." },
+      { type: "h2", text: "Choose one process" },
+      { type: "p", text: "Pick one process that causes daily problems, such as leave requests, invoices or student records. Write down how it works today: who does what, where information is kept, and where delays happen." },
+      { type: "ul", items: ["Choose a process people use every day", "Keep the first version simple", "Train the people who will use it"] },
+      { type: "h2", text: "Measure the result" },
+      { type: "p", text: "Decide before you start how you'll know it worked: less time spent, fewer mistakes, or faster answers. After a few weeks, compare the results and use what you learn for the next process." },
+      { type: "p", text: "We can help you choose the right first step and build a clear plan. The first meeting is free." },
     ],
   },
   {
-    slug: "choosing-web-hosting",
-    title: "How to choose the right hosting for your business website",
-    excerpt:
-      "Speed, security and support matter more than the lowest price. What to look for before you sign up.",
-    category: "Cloud",
-    date: "2026-11-17",
-    cover: "web-hosting.jpg",
-    coverAlt: "Rows of servers with network cables in a data centre",
-    body: [
-      {
-        type: "p",
-        text: "Your hosting decides how fast your website loads, how often it's available and how safe your data is. Choosing on price alone often costs more later in lost visitors and emergency fixes.",
-      },
-      { type: "h2", text: "What to look for" },
-      {
-        type: "ul",
-        items: [
-          "Free SSL certificates, so every page loads over a secure connection.",
-          "Automatic, regular backups you can restore from quickly.",
-          "Enough storage and bandwidth for your traffic, with room to grow.",
-          "Email accounts on your own domain.",
-          "Responsive support from a team that understands your business.",
-        ],
-      },
-      { type: "h2", text: "Shared, VPS or cloud?" },
-      {
-        type: "p",
-        text: "Shared hosting suits most small business websites. As traffic or application needs grow, a virtual private server or cloud setup gives you dedicated resources and more control. A good provider will help you move up when you need to.",
-      },
-      {
-        type: "p",
-        text: "Already have a website? Moving it to better hosting is usually straightforward, and a careful migration keeps downtime to a minimum.",
-      },
-    ],
-  },
-  {
-    slug: "protect-business-cyber-threats",
-    title: "Simple steps to protect your business from cyber threats",
-    excerpt:
-      "Most attacks exploit basic gaps. These practical habits close the most common ones.",
-    category: "Security",
-    date: "2026-11-10",
-    cover: "cyber-security.jpg",
-    coverAlt: "Illuminated circuit board in the dark",
-    body: [
-      {
-        type: "p",
-        text: "Cyber attacks aren't only a problem for large companies. Smaller organizations are often targeted precisely because their defences are weaker. The good news is that a few basic habits block most common attacks.",
-      },
-      { type: "h2", text: "The essentials" },
-      {
-        type: "ol",
-        items: [
-          "Use strong, unique passwords and turn on two-step verification.",
-          "Keep computers, phones and software up to date.",
-          "Back up important data regularly and test that you can restore it.",
-          "Give staff access only to what they need for their work.",
-          "Teach your team to recognize suspicious emails and links.",
-        ],
-      },
-      {
-        type: "quote",
-        text: "Many incidents begin with a single click on a convincing email, so awareness is one of your strongest defences.",
-      },
-      { type: "h2", text: "Know where you stand" },
-      {
-        type: "p",
-        text: "A security assessment shows where your biggest risks are, so you can fix the most important things first instead of guessing.",
-      },
-    ],
-  },
-  {
-    slug: "spreadsheets-vs-erp",
-    title: "Spreadsheets or an ERP system: when is it time to switch?",
-    excerpt:
-      "Spreadsheets are a great start, but they have limits. Signs your organization has outgrown them.",
+    slug: "erp-or-crm",
+    title: "ERP or CRM: which one do you need?",
+    excerpt: "ERP runs your operations. CRM manages your customers.",
     category: "Software",
-    date: "2026-11-03",
+    date: "2026-11-17",
     cover: "erp-systems.jpg",
-    coverAlt: "Laptop showing a business analytics dashboard",
+    coverAlt: "A business dashboard with charts on a computer screen",
     body: [
-      {
-        type: "p",
-        text: "Spreadsheets are flexible and familiar, which is why almost every organization starts with them. As you grow, though, keeping finance, stock, sales and staff information in separate files becomes slow and error-prone.",
-      },
-      { type: "h2", text: "Signs you've outgrown spreadsheets" },
-      {
-        type: "ul",
-        items: [
-          "Several versions of the same file exist and nobody knows which is correct.",
-          "The same information is typed into more than one place.",
-          "Monthly reports take days to put together.",
-          "Only one or two people understand how the files work.",
-        ],
-      },
-      { type: "h2", text: "What an ERP system changes" },
-      {
-        type: "p",
-        text: "An ERP brings your key information into one system, so every department works from the same up-to-date data. Reports are available when you need them, and routine tasks can be automated.",
-      },
-      {
-        type: "p",
-        text: "The switch works best with careful planning: clean your data first, move one area at a time, and train your team as you go.",
-      },
-    ],
-  },
-  {
-    slug: "professional-business-email",
-    title: "Why every business needs a professional email address",
-    excerpt:
-      "An address on your own domain builds trust with customers and keeps your communication under your control.",
-    category: "Business",
-    date: "2026-10-27",
-    cover: "business-email.jpg",
-    coverAlt: "Person using a laptop and smartphone at a desk",
-    body: [
-      {
-        type: "p",
-        text: "Customers notice whether an email comes from a free webmail address or from your own domain. A professional address shows you're an established organization and makes your messages easier to trust.",
-      },
-      { type: "h2", text: "More than appearances" },
-      {
-        type: "ul",
-        items: [
-          "Your organization, not an individual, owns every account.",
-          "Accounts can be added or removed as staff join and leave.",
-          "Better spam filtering and security for your whole team.",
-          "Consistent branding across every message you send.",
-        ],
-      },
-      {
-        type: "p",
-        text: "Setting it up is quick: register your domain, create accounts for your team and connect them to their phones and computers. Existing mailboxes can usually be moved across so nothing is lost.",
-      },
+      { type: "p", text: "ERP and CRM are two of the most common business systems. They are often confused, but they do different jobs." },
+      { type: "h2", text: "ERP runs your operations" },
+      { type: "p", text: "An ERP (Enterprise Resource Planning) system brings your internal work together in one place:" },
+      { type: "ul", items: ["Finance and accounting", "Stock and purchasing", "Staff records and payroll", "Reports for managers"] },
+      { type: "h2", text: "CRM manages your customers" },
+      { type: "p", text: "A CRM (Customer Relationship Management) system helps you look after the people you serve:" },
+      { type: "ul", items: ["Customer details and history", "Sales and follow-ups", "Requests and support", "Messages and reminders"] },
+      { type: "h2", text: "Which one do you need?" },
+      { type: "p", text: "If your biggest problems are inside your organization, such as stock, payments or reports, start with ERP. If they are about customers, such as lost leads or slow follow-up, start with CRM. Many organizations use both, and the two can share information." },
+      { type: "p", text: "Tell us about your work and we'll help you decide. The first meeting is free." },
     ],
   },
 ];

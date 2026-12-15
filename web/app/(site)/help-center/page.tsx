@@ -7,11 +7,12 @@ import HelpContact from "@/components/help/HelpContact";
 import HelpSearch from "@/components/help/HelpSearch";
 import RevealOnScroll from "@/components/services/RevealOnScroll";
 import { HELP_COLLECTIONS, POPULAR, SEARCH_INDEX, getArticle } from "@/lib/help";
+import { titleFor } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Help Center | Itqaan",
+  title: titleFor("Help Center"),
   description:
-    "Guides and answers for ITQAAN clients: websites and hosting, domains and email, software, billing and security.",
+    "Simple guides from ITQAN Technology Solution (ITS): getting started, your project, security work, our products, support and your data.",
 };
 
 export default function HelpCenterPage() {
@@ -30,8 +31,8 @@ export default function HelpCenterPage() {
             How can we help?
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-foreground/70 sm:text-lg">
-            Guides and answers for your websites, email, software and IT
-            services with ITQAAN.
+            Simple guides for working with ITS: getting started, your project,
+            security, our products, support and your data.
           </p>
           <div className="mt-9">
             <HelpSearch index={SEARCH_INDEX} />

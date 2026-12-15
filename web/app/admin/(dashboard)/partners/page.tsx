@@ -30,7 +30,7 @@ async function PartnersContent() {
   const token = (await accessToken()) ?? undefined;
   const [partners, media] = await Promise.all([
     api<{ items: Partner[] }>("/admin/partners", { accessToken: token }),
-    api<MediaListResponse>("/admin/media?purpose=CONTENT&pageSize=200", { accessToken: token }),
+    api<MediaListResponse>("/admin/media?purpose=CONTENT&pageSize=100", { accessToken: token }),
   ]);
 
   if (!partners.ok || !media.ok) {

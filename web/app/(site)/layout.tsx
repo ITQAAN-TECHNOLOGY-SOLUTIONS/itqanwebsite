@@ -5,7 +5,7 @@ import { getProductNav } from "@/lib/products";
 
 /**
  * Public website chrome: header and footer around every public page.
- * (The top contact bar, components/Tobbar.tsx, is switched off for now.)
+ * Product links in the menu come from the published products.
  */
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   return (

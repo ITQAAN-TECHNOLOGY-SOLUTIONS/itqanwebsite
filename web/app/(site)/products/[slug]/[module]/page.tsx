@@ -24,10 +24,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/products/[slug]/[module]">): Promise<Metadata> {
   const { slug, module: moduleSlug } = await params;
   const found = await getProductModule(slug, moduleSlug);
-  if (!found) return { title: "Module not found | Itqaan" };
+  if (!found) return { title: "Module not found | ITQAN" };
   const { product, module: m } = found;
   return {
-    title: m.seoTitle || `${m.name} | ${product.name} | Itqaan`,
+    title: m.seoTitle || `${m.name} | ${product.name} | ITQAN`,
     description: m.seoDescription || m.summary,
     openGraph: m.cover ? { images: [{ url: m.cover.url, width: m.cover.width, height: m.cover.height }] } : undefined,
   };
@@ -93,7 +93,7 @@ async function ModuleContent({ params }: Pick<PageProps<"/products/[slug]/[modul
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-foreground/70 sm:text-lg sm:leading-8">{m.summary}</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
-                  href="/contact"
+                  href="/contact?need=demo"
                   className="group inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-accent-foreground shadow-lg shadow-ink/20 transition hover:bg-primary hover:text-primary-foreground"
                 >
                   Request a demo
@@ -240,7 +240,7 @@ async function ModuleContent({ params }: Pick<PageProps<"/products/[slug]/[modul
           <CtaBand
             title={`Add ${m.name.toLowerCase()} to your ${product.name.toLowerCase()}`}
             text="Book a demo and we'll show you how it fits your organization."
-            primary={{ label: "Request a Demo", href: "/contact" }}
+            primary={{ label: "Request a demo", href: "/contact?need=demo" }}
             secondary={{ label: `Back to ${product.name}`, href: productHref }}
           />
         </div>

@@ -162,7 +162,7 @@ export default function ProductSideNav({
         </nav>
 
         <Link
-          href="/contact"
+          href="/contact?need=demo"
           className="group/demo mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-white transition hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Request a demo

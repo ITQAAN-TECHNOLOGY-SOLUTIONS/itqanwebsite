@@ -8,13 +8,15 @@ import ContactMap from "@/components/contact/ContactMap";
 import CtaBand from "@/components/services/CtaBand";
 import RevealOnScroll from "@/components/services/RevealOnScroll";
 import { MILESTONES, STATS, TEAM, VALUES } from "@/lib/about";
+import { BRAND, titleFor } from "@/lib/brand";
+import { COMPANY } from "@/lib/company";
 import { SERVICE_CATEGORIES } from "@/lib/services";
 import teamPhoto from "@/public/images/about/team.jpg";
 
 export const metadata: Metadata = {
-  title: "About | Itqaan",
+  title: titleFor("About"),
   description:
-    "ITQAAN Technology Solutions designs, develops and supports technology that helps organizations grow. Learn who we are and how we work.",
+    "ITQAN Technology Solution (ITS) is a technology and cybersecurity company in Mogadishu, Somalia. Our story, vision and values.",
 };
 
 const LIME_INK = "text-secondary-ink";
@@ -38,16 +40,14 @@ export default function AboutPage() {
           <SkyBackdrop />
           <div className="mx-auto max-w-6xl">
             <span className="inline-flex rounded-full bg-card px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-foreground shadow-sm ring-1 ring-foreground/10">
-              About ITQAAN
+              About ITS
             </span>
             <h1 className="mt-6 max-w-4xl text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-7xl">
-              Building technology that helps{" "}
-              <span className={LIME_INK}>organizations thrive</span>
+              Building digital solutions.{" "}
+              <span className={LIME_INK}>Securing the future.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-foreground/70 sm:text-xl sm:leading-8">
-              ITQAAN Technology Solutions designs, develops and supports the
-              software, systems and IT infrastructure that businesses,
-              institutions and organizations rely on every day.
+              {COMPANY.whoWeAre}
             </p>
           </div>
 
@@ -69,26 +69,18 @@ export default function AboutPage() {
             <div data-reveal>
               <Eyebrow>Who we are</Eyebrow>
               <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-5xl">
-                A technology partner built on <span className={LIME_INK}>excellence</span>
+                Technology and <span className={LIME_INK}>cybersecurity</span>, in one team
               </h2>
             </div>
             <div className="space-y-5 text-base leading-8 text-foreground/75 sm:text-lg">
               <p data-reveal>
-                &ldquo;Itqaan&rdquo; (إتقان) means doing work with mastery and
-                care. It&apos;s more than our name; it&apos;s the standard we
-                set for every project, from a company website to a complete
-                business system.
+                {BRAND.fullName} builds software and apps, protects systems and
+                gives IT advice to organizations in Somalia and the region:
+                government, business, banks, telecom, education, health and NGOs.
               </p>
               <p data-reveal>
-                Headquartered at Reef Tower in Mogadishu, we bring together
-                software development, ICT infrastructure, cloud services and
-                IT consultancy under one roof, so our clients have a single
-                partner for the technology they depend on.
-              </p>
-              <p data-reveal>
-                We believe the opportunities technology offers have never been
-                greater, and we help organizations turn those opportunities
-                into practical results.
+                <strong className="font-semibold text-foreground">How we work: </strong>
+                {COMPANY.approach}
               </p>
             </div>
           </div>
@@ -102,22 +94,14 @@ export default function AboutPage() {
               <Compass aria-hidden className="size-5" />
             </span>
             <h2 className="mt-6 text-2xl font-semibold sm:text-3xl">Our mission</h2>
-            <p className="mt-4 text-base leading-8 text-white/75 sm:text-lg">
-              To design, develop and deliver smart technology solutions that
-              help organizations grow, operate efficiently and thrive in the
-              digital world.
-            </p>
+            <p className="mt-4 text-base leading-8 text-white/75 sm:text-lg">{COMPANY.mission}</p>
           </article>
           <article data-reveal className="rounded-[2rem] bg-muted p-8 sm:p-10">
             <span className="flex size-12 items-center justify-center rounded-2xl bg-accent text-secondary">
               <Eye aria-hidden className="size-5" />
             </span>
             <h2 className="mt-6 text-2xl font-semibold text-foreground sm:text-3xl">Our vision</h2>
-            <p className="mt-4 text-base leading-8 text-foreground/70 sm:text-lg">
-              To be a trusted technology partner known for excellence, helping
-              organizations across the region make the most of what technology
-              makes possible.
-            </p>
+            <p className="mt-4 text-base leading-8 text-foreground/70 sm:text-lg">{COMPANY.vision}</p>
           </article>
         </section>
 
@@ -170,7 +154,7 @@ export default function AboutPage() {
               href="/services"
               className="group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-foreground ring-1 ring-foreground/15 transition hover:bg-accent hover:text-white"
             >
-              Explore all services
+              Our services
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -228,7 +212,7 @@ export default function AboutPage() {
             <div data-reveal>
               <Eyebrow>Our team</Eyebrow>
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl">
-                The people behind <span className={LIME_INK}>ITQAAN</span>
+                The people behind <span className={LIME_INK}>ITS</span>
               </h2>
             </div>
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -252,10 +236,8 @@ export default function AboutPage() {
 
         <div className="pt-20 sm:pt-28">
           <CtaBand
-            title="Let's build something great together"
-            text="Tell us about your goals and we'll help you choose the right technology for your organization."
-            primary={{ label: "Get in Touch", href: "/contact" }}
-            secondary={{ label: "Explore Our Services", href: "/services" }}
+            title="Have a project in mind?"
+            text="Tell us what you need. The first meeting is free."
           />
         </div>
       </RevealOnScroll>

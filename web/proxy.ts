@@ -18,7 +18,7 @@ import {
  * This is the "optimistic check" layer described in the Next.js authentication
  * guide: it keeps the short-lived access token fresh and sends visitors without
  * a session to the sign-in page. Real authorization happens in the API (every
- * request is verified there) and in getCurrentUser() on the server.
+ * request is verified there) and in resolveSession() on the server.
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

@@ -53,12 +53,6 @@ export const resolveSession = cache(async (): Promise<SessionState> => {
   return { kind: "sign-in" };
 });
 
-/** The signed-in staff member, or null if there is no valid session. */
-export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
-  const session = await resolveSession();
-  return session.kind === "user" ? session.user : null;
-});
-
 /** Use in dashboard pages: the user, a sign-in redirect, or an API-offline error. */
 export async function requireUser(): Promise<AuthUser> {
   const session = await resolveSession();

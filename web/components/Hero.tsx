@@ -34,9 +34,9 @@ import { Button } from "@/components/ui/button";
 import { useSiteDarkMode } from "@/components/theme/useSiteDarkMode";
 import { BRAND, CONSULTATION_CTA } from "@/lib/brand";
 import { cn } from "@/lib/utils";
-import collaboration from "@/public/images/hero/collaboration.jpg";
-import cyberSecurity from "@/public/images/hero/cyber-security.jpg";
-import digitalTransformation from "@/public/images/hero/digital-transformation.jpg";
+import clientMeeting from "@/public/images/hero/client-meeting.png";
+import collaboration from "@/public/images/hero/collaboration.png";
+import userTraining from "@/public/images/hero/user-training.png";
 import type { HeroWeather, WeatherCondition } from "@/app/api/weather/route";
 
 /* ---------- Edit hero content here ---------- */
@@ -47,15 +47,15 @@ const SECONDARY_CTA = { label: "Our services", href: "/services" };
 const SHOWCASE_SLIDES = [
   {
     src: collaboration,
-    alt: "ITS engineers collaborating on software at a laptop",
+    alt: "The ITQAN team working together around a laptop in the office",
   },
   {
-    src: digitalTransformation,
-    alt: "Digital transformation and modern technology in the workplace",
+    src: clientMeeting,
+    alt: "ITQAN team members meeting a client to discuss software, cloud and IT security services",
   },
   {
-    src: cyberSecurity,
-    alt: "Secure infrastructure and cybersecurity operations",
+    src: userTraining,
+    alt: "An ITQAN trainer showing users the dashboard of a school management system",
   },
 ] as const;
 /* -------------------------------------------- */

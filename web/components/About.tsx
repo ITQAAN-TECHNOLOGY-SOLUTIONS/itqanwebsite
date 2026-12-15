@@ -8,7 +8,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { COMPANY, INDUSTRIES, WHY_CHOOSE } from "@/lib/company";
-import collaboration from "@/public/images/hero/collaboration.jpg";
+import collaboration from "@/public/images/hero/collaboration.png";
 
 /** Homepage "Why choose ITS" and the industries we work with (ITS Company Profile 2026). */
 

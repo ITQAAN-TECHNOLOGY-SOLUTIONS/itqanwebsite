@@ -17,6 +17,8 @@ export type BrandSettings = {
   logo: BrandLogoImage | null;
   /** Optional logo for dark backgrounds (dark mode, navy panels). Falls back to `logo`. */
   logoDark: BrandLogoImage | null;
+  /** Square browser-tab icon; null = the drawn "I" mark in the Primary colour. */
+  favicon: BrandLogoImage | null;
   updatedAt: string | null;
   updatedBy: { name: string } | null;
 };
@@ -30,6 +32,8 @@ export const updateBrandSchema = z.object({
   }),
   logoId: z.string().regex(/^[a-z0-9]{10,40}$/).nullable(),
   logoDarkId: z.string().regex(/^[a-z0-9]{10,40}$/).nullable(),
+  /** Omitted = keep the current favicon. */
+  faviconId: z.string().regex(/^[a-z0-9]{10,40}$/).nullable().optional(),
 });
 export type UpdateBrandInput = z.input<typeof updateBrandSchema>;
 
@@ -44,7 +48,7 @@ export function brandForegrounds(colors: BrandColors): BrandColors {
 /** Settings used until an administrator saves their own (and if the API is unreachable). */
 export function defaultBrandSettings(): BrandSettings {
   const colors = { ...BRAND_COLOR_DEFAULTS };
-  return { colors, foregrounds: brandForegrounds(colors), logo: null, logoDark: null, updatedAt: null, updatedBy: null };
+  return { colors, foregrounds: brandForegrounds(colors), logo: null, logoDark: null, favicon: null, updatedAt: null, updatedBy: null };
 }
 
 export type ContrastCheck = {

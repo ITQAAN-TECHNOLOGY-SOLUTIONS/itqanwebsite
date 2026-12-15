@@ -28,12 +28,14 @@ const brandResponseSchema = z.object({
   colors: z.object({ primary: hexColorSchema, secondary: hexColorSchema, accent: hexColorSchema }),
   logo: logoSchema,
   logoDark: logoSchema,
+  // Absent from older API versions: the drawn mark is used.
+  favicon: logoSchema.default(null),
   updatedAt: z.string().nullable(),
   updatedBy: z.object({ name: z.string() }).nullable(),
 });
 
 /**
- * Brand identity for the website and dashboard: colours and logos saved in
+ * Brand identity for the website and dashboard: colours, logos and favicon saved in
  * Admin → Brand identity. Cached across requests and refreshed immediately on
  * save (BRAND_CACHE_TAG). If the API can't be reached, the approved defaults
  * are used and checked again within minutes.
@@ -61,4 +63,21 @@ export async function getBrandSettings(): Promise<BrandSettings> {
 export function brandCss({ colors, foregrounds }: Pick<BrandSettings, "colors" | "foregrounds">): string {
   // :root:root outranks brand.css's :root wherever the stylesheets are ordered.
   return `:root:root{--brand-primary:${colors.primary};--brand-secondary:${colors.secondary};--brand-accent:${colors.accent};--brand-primary-foreground:${foregrounds.primary};--brand-secondary-foreground:${foregrounds.secondary};--brand-accent-foreground:${foregrounds.accent}}`;
+}
+
+/**
+ * Browser-tab icons: the favicon chosen in Admin → Brand identity, or the
+ * drawn "I" mark in the saved Primary colour (app/brand-icon). The version
+ * changes on every save, so browsers fetch the new icon instead of a cached one.
+ */
+export function brandIcons({ favicon, updatedAt }: Pick<BrandSettings, "favicon" | "updatedAt">) {
+  if (favicon) {
+    const type = favicon.url.toLowerCase().split("?")[0].endsWith(".webp") ? "image/webp" : "image/png";
+    return { icon: [{ url: favicon.url, type }], apple: [{ url: favicon.url, type }] };
+  }
+  const v = updatedAt ? Date.parse(updatedAt).toString(36) : "0";
+  return {
+    icon: [{ url: `/brand-icon?size=32&v=${v}`, sizes: "32x32", type: "image/png" }],
+    apple: [{ url: `/brand-icon?size=180&v=${v}`, sizes: "180x180", type: "image/png" }],
+  };
 }

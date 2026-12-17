@@ -1,3 +1,4 @@
+
 name: ITQAAN CI/CD
 
 on:
@@ -5,29 +6,64 @@ on:
     branches:
       - main
       - feature/design-system-and-api
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install root dependencies
         run: npm ci
+
       - name: Install web dependencies
         run: npm ci
         working-directory: web
+
       - name: Build and typecheck API
         run: npm run typecheck
+
       - name: Build API
         run: npm run build
+
       - name: Build Web
         run: npm run build
         working-directory: web
         env:
           API_URL: https://itqan.so
+
       - name: Run tests
         run: npm run test
+
+  ssh-check:
+    name: Test VPS SSH Connection
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Start SSH agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Configure known hosts
+        env:
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Test VPS connection
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+        run: |
+          ssh -o BatchMode=yes "$SERVER_USER@$SERVER_HOST" \
+            'whoami && hostname'

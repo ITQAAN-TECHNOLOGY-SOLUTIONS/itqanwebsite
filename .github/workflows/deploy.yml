@@ -1,0 +1,31 @@
+name: ITQAAN CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - feature/design-system-and-api
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install root dependencies
+        run: npm ci
+      - name: Install web dependencies
+        run: npm ci
+        working-directory: web
+      - name: Build and typecheck API
+        run: npm run typecheck
+      - name: Build API
+        run: npm run build
+      - name: Build Web
+        run: npm run build
+        working-directory: web
+      - name: Run tests
+        run: npm run test

@@ -114,7 +114,7 @@ jobs:
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
         run: |
-          rsync -az \
+          rsync -az --delete \
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='node_modules/' \

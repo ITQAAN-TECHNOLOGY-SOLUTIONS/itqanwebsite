@@ -1,6 +1,6 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-import { CONTACT, phoneDigits } from "@/lib/company";
+import { CONTACT, phoneDigits, whatsappLink } from "@/lib/company";
 
 /** Contact details from lib/company.ts (ITS Company Profile 2026). */
 const contactMethods = [
@@ -15,7 +15,7 @@ const contactMethods = [
   {
     title: "WhatsApp",
     detail: CONTACT.whatsapp ?? "Available on request",
-    href: CONTACT.whatsapp ? `https://wa.me/${phoneDigits(CONTACT.whatsapp).replace("+", "")}` : `mailto:${CONTACT.email}?subject=WhatsApp%20contact`,
+    href: CONTACT.whatsapp ? whatsappLink(CONTACT.whatsapp) : `mailto:${CONTACT.email}?subject=WhatsApp%20contact`,
     Icon: MessageCircle,
   },
 ];

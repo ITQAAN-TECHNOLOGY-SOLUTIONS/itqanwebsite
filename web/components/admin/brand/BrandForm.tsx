@@ -80,6 +80,19 @@ export default function BrandForm({ initial, logos }: { initial: BrandSettings; 
       setSaved(result.data);
       setColors(result.data.colors);
       setHexDrafts(result.data.colors);
+      // An outdated API can ignore fields it doesn't know and still answer OK.
+      const ignored = [
+        (logo?.id ?? null) !== (result.data.logo?.id ?? null) && "logo",
+        (logoDark?.id ?? null) !== (result.data.logoDark?.id ?? null) && "dark logo",
+        (favicon?.id ?? null) !== (result.data.favicon?.id ?? null) && "favicon",
+      ].filter(Boolean);
+      if (ignored.length) {
+        setMessage({
+          kind: "error",
+          text: `The server did not save the ${ignored.join(" and ")}. The API may be out of date: rebuild it with "npm run build" and restart it.`,
+        });
+        return;
+      }
       setMessage({ kind: "ok", text: "Saved. The website and dashboard now use these settings." });
       router.refresh();
     });

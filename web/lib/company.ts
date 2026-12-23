@@ -39,16 +39,27 @@ export const HOW_WE_WORK: { title: string; text: string; icon: LucideIcon }[] = 
 ];
 
 /**
- * Contact details. Phone and WhatsApp are not confirmed yet: add them here
- * (international format, e.g. "+252 61 000 0000") and they appear on the
- * contact page and in the footer.
+ * Contact details (international format, e.g. "+252 61 000 0000"). Whatever
+ * is set here appears on the contact page and in the footer; WhatsApp also
+ * powers the floating chat button.
  */
 export const CONTACT = {
   email: "info@itqaanict.com",
   phone: null as string | null,
-  whatsapp: null as string | null,
+  whatsapp: "+252 61 1532952" as string | null,
   address: "HQ, Reef Tower, Shangaani, Mogadishu, Somalia",
 } as const;
 
 /** Digits only, for tel: and wa.me links. */
 export const phoneDigits = (number: string) => number.replace(/[^\d+]/g, "");
+
+/** First message filled in when a visitor opens WhatsApp from the website. */
+export const WHATSAPP_GREETING =
+  "Hello ITQAAN Technology Solutions, I visited your website and would like to know more about your services.";
+
+/**
+ * wa.me chat link: opens the WhatsApp app on phones and WhatsApp Web (or the
+ * desktop app) on computers, with the greeting ready to send.
+ */
+export const whatsappLink = (number: string, message: string = WHATSAPP_GREETING) =>
+  `https://wa.me/${phoneDigits(number).replace("+", "")}?text=${encodeURIComponent(message)}`;

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Mail, MessagesSquare } from "lucide-react";
 
+import { CONTACT } from "@/lib/company";
+
 /** "Still need help?" box shown on the help home page and every article. */
 export default function HelpContact({ compact = false }: { compact?: boolean }) {
   return (
@@ -37,7 +39,7 @@ export default function HelpContact({ compact = false }: { compact?: boolean }) 
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
           </Link>
           <a
-            href="mailto:info@itqaanict.com"
+            href={`mailto:${CONTACT.email}`}
             className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-foreground ring-1 ring-foreground/15 transition hover:ring-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Mail aria-hidden className="size-4" />

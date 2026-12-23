@@ -44,7 +44,7 @@ export const HOW_WE_WORK: { title: string; text: string; icon: LucideIcon }[] = 
  * powers the floating chat button.
  */
 export const CONTACT = {
-  email: "info@itqaanict.com",
+  email: "info@itqan.so",
   phone: null as string | null,
   whatsapp: "+252 61 1532952" as string | null,
   address: "HQ, Reef Tower, Shangaani, Mogadishu, Somalia",

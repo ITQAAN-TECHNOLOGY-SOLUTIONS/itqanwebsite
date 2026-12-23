@@ -3,7 +3,7 @@ import { Mail, MapPin } from "lucide-react";
 
 import BrandLogo from "@/components/brand/BrandLogo";
 import { BRAND } from "@/lib/brand";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, CONTACT } from "@/lib/company";
 import { getProducts } from "@/lib/products";
 import { SERVICE_CATEGORIES } from "@/lib/services";
 
@@ -52,10 +52,10 @@ export default async function SiteFooter() {
             <li>
               <a
                 className="inline-flex items-center gap-2 transition hover:text-primary"
-                href="mailto:info@itqaanict.com"
+                href={`mailto:${CONTACT.email}`}
               >
                 <Mail aria-hidden="true" className="size-4 text-primary" />
-                info@itqaanict.com
+                {CONTACT.email}
               </a>
             </li>
             <li className="inline-flex items-start gap-2">

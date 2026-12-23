@@ -78,7 +78,7 @@ export default async function SiteFooter() {
       </div>
 
       <div className="border-t border-foreground/6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-xs text-foreground/60 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 py-5 pl-5 pr-20 text-xs text-foreground/60 sm:pl-8 sm:pr-24 md:flex-row md:items-center md:justify-between lg:pl-10">
           <p>© 2026 {BRAND.legalName}. All rights reserved.</p>
           <div>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
